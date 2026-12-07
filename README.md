@@ -12,6 +12,6 @@ LOOP:
 		    SJMP LOOP
 STOP:		SJMP STOP
         ORG 0500H
-MSG:		DB "HI FRIENDS", 0
+MSG:		DB "HI FRIENDS, THIS IS ABDULLAH", 0
 		    END                         
 ---x-------------x--------------x---
