@@ -1,0 +1,18 @@
+#8051-greet-asm
+    
+       ORG 0000H
+       
+       MOV DPTR,#MSG
+
+LOOP:  CLR A
+       MOVC A,@A+DPTR
+       JZ STOP
+       MOV P1,A
+       INC DPTR
+       SJMP LOOP
+STOP:  SJMP STOP
+
+       ORG 0500H
+DB:    "HELLO", 0
+        
+        END
