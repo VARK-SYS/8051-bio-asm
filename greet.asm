@@ -98,9 +98,9 @@ DATAWRT:
          CLR P2.2
          RET
 
-INIT0:   MOV TH0,#3CH
-         MOV TL0,#0B0H
-         MOV R1,#02H
+INIT0:   MOV TH0,#0F6H
+         MOV TL0,#0C0H
+         MOV R1,#14H
          MOV R7,#00H
          RET
 
@@ -114,8 +114,8 @@ T0_INT:  CLR TR0
          MOV R7,#01H
          SJMP SKIP
 
-T0_LOAD: MOV TH0,#3CH
-         MOV TL0,#0B0H
+T0_LOAD: MOV TH0,#0F6H
+         MOV TL0,#0C0H
 SKIP:    SETB TR0
          RETI
 
