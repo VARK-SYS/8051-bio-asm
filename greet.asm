@@ -8,28 +8,28 @@
 ;NOTE !!!
 ;-------------- [ CLR P2.2 ;This port is the (R/W) pin tied to GND] ---------------
      
-        ORG 0000H
-        SJMP MAIN
-        ORG 000BH
-        LJMP T0_INT
-        ORG 0050H
+         ORG 0000H
+         SJMP MAIN
+         ORG 000BH
+         LJMP T0_INT
+         ORG 0050H
 MAIN:
-        MOV IE,#10000010B
-        MOV TMOD,#01H
-        MOV R0,#00H
-        ACALL INIT0
-        ACALL DELAY
-        ACALL DELAY
+         MOV IE,#10000010B
+         MOV TMOD,#01H
+         MOV R0,#00H
+         ACALL INIT0
+         ACALL DELAY
+         ACALL DELAY
 
-RPT:    MOV A,#28H
-        ACALL CMDWRT
-        ACALL DELAY
-        INC R0
-        CJNE R0,#03H,RPT
+RPT:     MOV A,#28H
+         ACALL CMDWRT
+         ACALL DELAY
+         INC R0
+         CJNE R0,#03H,RPT
          
-        MOV A,#0FH
-        ACALL CMDWRT
-        ACALL DELAY
+         MOV A,#0FH
+         ACALL CMDWRT
+         ACALL DELAY
 
          MOV A,#06H
          ACALL CMDWRT
