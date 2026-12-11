@@ -18,6 +18,8 @@ MAIN:
         MOV TMOD,#01H
         MOV R0,#00H
         ACALL INIT0
+        ACALL DELAY
+        ACALL DELAY
 
 RPT:    MOV A,#28H
         ACALL CMDWRT
@@ -61,21 +63,21 @@ CMDWRT:
          MOV R2,A
          ANL A,#0F0H
          MOV P1,A
-         CLR P2.1
-         CLR P2.2 ;This port is the (R/W) pin tied to GND
-         SETB P2.3
-         ACALL DELAY
          CLR P2.3
+         CLR P2.1 ;This port is the (R/W) pin tied to GND
+         SETB P2.2
+         ACALL DELAY
+         CLR P2.2
 
          MOV A,R2
          SWAP A
          ANL A,#0F0H
          MOV P1,A
-         CLR P2.1
-         CLR P2.2
-         SETB P2.3
-         ACALL DELAY
          CLR P2.3
+         CLR P2.1
+         SETB P2.2
+         ACALL DELAY
+         CLR P2.2
          RET
 
 DATAWRT:
@@ -83,25 +85,25 @@ DATAWRT:
          MOV R2,A
          ANL A,#0F0H
          MOV P1,A
-         SETB P2.1
-         CLR P2.2 ;This port is the (R/W) pin tied to GND
          SETB P2.3
+         ;This port is the (R/W) pin tied to GND
+         SETB P2.2
          ACALL DELAY
-         CLR P2.3
+         CLR P2.2
 
          MOV A,R2
          SWAP A
          ANL A,#0F0H
          MOV P1,A
-         SETB P2.1
-         CLR P2.2
          SETB P2.3
+         CLR P2.1
+         SETB P2.2
          ACALL DELAY
-         CLR P2.3
+         CLR P2.2
          RET
 
-INIT0:   MOV TH0,#00H
-         MOV TL0,#00H
+INIT0:   MOV TH0,#0F6H
+         MOV TL0,#C0H
          MOV R1,#0EH
          MOV R7,#00H
          RET
@@ -116,8 +118,8 @@ T0_INT:  CLR TR0
          MOV R7,#01H
          SJMP SKIP
 
-T0_LOAD: MOV TH0,#00H
-         MOV TL0,#00H
+T0_LOAD: MOV TH0,#0F6H
+         MOV TL0,#0C0H
 SKIP:    SETB TR0
          RETI
             
