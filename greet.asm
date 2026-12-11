@@ -51,12 +51,8 @@ LOOP:    CLR A
          ACALL DATAWRT
          INC DPTR
          SJMP LOOP
+
 STOP:    SJMP STOP
-
-         ORG 0500H
-MSG:     DB 'H','E','L','L','O', 0
-
-HERE:    SJMP HERE
 
 CMDWRT:
 
@@ -122,6 +118,9 @@ T0_LOAD: MOV TH0,#0F6H
          MOV TL0,#0C0H
 SKIP:    SETB TR0
          RETI
+
+         ORG 0500H
+MSG:     DB 'H','E','L','L','O', 0
             
          
          END
