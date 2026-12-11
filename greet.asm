@@ -1,9 +1,9 @@
-#8051-greet-asm
-#To execute it 
-#save this as greet.asm 
-#install edsim51 and open greet.asm
-#click assemble and run
-#It soon generate machine code and saves it in current greet.asm dir
+;8051-greet-asm
+;To execute it 
+;save this as greet.asm 
+;install edsim51 and open greet.asm
+;click assemble and run
+;It soon generate machine code and saves it in current greet.asm dir
 
     
        ORG 0000H
