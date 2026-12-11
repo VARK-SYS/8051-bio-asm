@@ -100,7 +100,7 @@ DATAWRT:
 
 INIT0:   MOV TH0,#0F6H
          MOV TL0,#0C0H
-         MOV R1,#63H
+         MOV R1,#1CH
          MOV R7,#00H
          RET
 
