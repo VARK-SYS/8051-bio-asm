@@ -19,6 +19,6 @@ LOOP:  CLR A
 STOP:  SJMP STOP
 
        ORG 0500H
-DB:    "HELLO", 0
+MSG:   DB "HELLO", 0
         
         END
