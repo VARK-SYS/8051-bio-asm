@@ -1,2 +1,2 @@
 .asm - Assembly code
-.hex - compiled machine code (opcode)
+.hex - compiled machine code
