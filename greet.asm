@@ -1,4 +1,4 @@
-;8051-greet-asm
+;8051-greet.asm
 ;To execute it 
 ;save this as greet.asm 
 ;install edsim51 and open greet.asm
