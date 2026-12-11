@@ -4,7 +4,7 @@
 ;install edsim51 and open greet.asm
 ;click assemble and run
 ;It soon generate machine code and saves it in current greet.asm dir
-
+;The raw machine (.HEX) also attached with this :)
     
        ORG 0000H
        
